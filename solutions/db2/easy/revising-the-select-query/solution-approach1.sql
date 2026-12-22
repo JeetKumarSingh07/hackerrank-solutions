@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-23, 01:58 a.m.
+-- Technique   select-where-clause-filtering
+-- Time        O(N)
+-- Space       O(N)
+-- Insight     The query retrieves all columns for rows in the CITY table that satisfy both the population threshold and the specific country code criteria.
+-- Interview   Before: "How would you filter rows based on multiple conditions?" After: "I use the WHERE clause with AND to enforce both the population > 100000 and CountryCode = 'USA' constraints, resulting in O(N) time complexity where N is the number of rows in the table."
+-- Pitfalls    (1) Failing to use the correct comparison operator for the population threshold.  (2) Incorrectly specifying the CountryCode string literal without single quotes.  (3) Omitting the AND operator when combining multiple filter conditions.
 -- ──────────────────────────────────────────────────
 
 
