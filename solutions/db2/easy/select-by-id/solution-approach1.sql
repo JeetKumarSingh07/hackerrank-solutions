@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-23, 11:05 a.m.
+-- Technique   sql-where-clause-filter
+-- Time        O(N)
+-- Space       O(1)
+-- Insight     The query filters the CITY table by applying an equality constraint on the ID column to retrieve all associated attributes.
+-- Interview   Before: "How would you retrieve a specific record by its primary key?" After: "I would use a SELECT statement with a WHERE clause to filter by the ID. This operation runs in O(N) time as it scans the table for the record with ID 1661."
+-- Pitfalls    (1) Failing to include all columns by using SELECT * instead of specific column names if required by schema constraints.  (2) Assuming the ID column is indexed when the problem statement does not guarantee performance characteristics.
 -- ──────────────────────────────────────────────────
 
 
