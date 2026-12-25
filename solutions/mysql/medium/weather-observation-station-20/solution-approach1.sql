@@ -7,6 +7,12 @@
 -- Language    mysql
 -- Status      Accepted
 -- Submitted   2026-12-25, 07:09 p.m.
+-- Technique   row-number-window-function
+-- Time        O(N log N)
+-- Space       O(N)
+-- Insight     The query identifies the median by calculating the row number for each latitude and selecting the middle element(s) based on the total count.
+-- Interview   Before: "How would you find the median without built-in functions?" After: "I used a window function to rank rows by latitude, then averaged the middle values. This approach runs in O(N log N) time due to sorting, which is efficient for finding the median in a dataset of size N."
+-- Pitfalls    (1) Using FLOOR and CEIL on the count ensures the query correctly handles both odd and even total row counts.  (2) Failing to include the ORDER BY clause within the ROW_NUMBER function would result in an arbitrary and incorrect median calculation.
 -- ──────────────────────────────────────────────────
 
 WITH c1 AS (
